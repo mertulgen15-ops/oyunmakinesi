@@ -1085,6 +1085,13 @@ footer {background:#070611 !important;color:#b9abc9 !important;border-top:1px so
 
 
 
+
+
+/* TACTICAL STRIKE embedded browser game */
+#tacticalStrikeFrame { display:none; width:100%; height:100%; min-height:0; flex:1 1 auto; border:0; background:#070a0f; border-radius:10px; }
+body.game-active #tacticalStrikeFrame { display:block !important; width:100vw !important; height:100vh !important; min-height:100vh !important; position:fixed !important; inset:0 !important; z-index:100000 !important; border-radius:0 !important; }
+body.game-active #gameArea:has(#tacticalStrikeFrame[style*="display: block"]) .back-button { z-index:100002 !important; position:fixed !important; top:12px !important; left:12px !important; opacity:.92; }
+
 </style>
 
 </head>
@@ -1196,6 +1203,9 @@ footer {background:#070611 !important;color:#b9abc9 !important;border-top:1px so
 <h2 class="page-title">🎮 Atari Oyun Salonu</h2>
 
 <div class="cards">
+<div class="card tactical-strike-card"><div class="card-icon">🎯</div><h3>TACTICAL STRIKE: NEXT GENERATION</h3><p>3D taktik FPS • Botlar • Detaylı haritalar • Gerçek zamanlı oynanış</p><button class="play-button" onclick="startGame('tactical')">OYNA</button></div>
+
+
 
 <div class="card"><div class="card-icon">⚽</div><h3>Süper Lig Penaltı Düellosu</h3><p>Takım renklerinde formalı kaleciler ve özel efektler!</p><button class="play-button" onclick="startGame('football')">OYNA</button></div>
 
@@ -1234,6 +1244,8 @@ footer {background:#070611 !important;color:#b9abc9 !important;border-top:1px so
 <h2 id="gameTitle" style="margin-top:10px;"></h2>
 
 <canvas id="gameCanvas" width="700" height="400"></canvas>
+
+<iframe id="tacticalStrikeFrame" title="Tactical Strike: Next Generation" src="games/tactical_strike_next_generation.html" allow="fullscreen; autoplay; gamepad; pointer-lock" allowfullscreen loading="lazy"></iframe>
 
 <div id="vice3dContainer"><div class="vice-hud">🌴 REAL RP • WASD/Ok: Hareket • 4: Araca Bin • 3: Araçtan Çık • 1: NPC Kavga • 2: Silah • VURUŞ: Ateş • SHIFT: Hız • R: Başlangıç</div><div id="viceHealthHud" style="position:absolute;top:15px;right:15px;z-index:6;background:rgba(0,0,0,.68);color:#fff;padding:9px 12px;border-radius:10px;font:700 15px Arial,sans-serif;min-width:150px;text-align:center;pointer-events:none;">❤️ CAN: 100/100<div style="margin-top:6px;height:10px;background:#333;border-radius:8px;overflow:hidden;"><div id="viceHealthBar" style="height:100%;width:100%;background:#2ecc71;border-radius:8px;"></div></div></div><div id="viceWeaponHud" style="margin-top:6px;font-size:13px;">🔫 SİLAH: YOK • 2: AL</div></div>
 
@@ -1856,6 +1868,16 @@ function startGame(type) {
 
 
 
+    if (type === "tactical") {
+        document.getElementById("gameTitle").textContent = "🎯 TACTICAL STRIKE: NEXT GENERATION";
+        document.getElementById("gameCanvas").style.display = "none";
+        document.getElementById("vice3dContainer").style.display = "none";
+        document.getElementById("football3dContainer").style.display = "none";
+        document.getElementById("tacticalStrikeFrame").style.display = "block";
+        document.getElementById("gameInfo").style.display = "none";
+        return;
+    }
+
     if (type === "vice3d") {
 
         document.getElementById("gameTitle").textContent = "🌴 3D VICE CITY";
@@ -1885,6 +1907,8 @@ function startGame(type) {
 
     } else {
 
+        document.getElementById("tacticalStrikeFrame").style.display = "none";
+        document.getElementById("gameInfo").style.display = "block";
         document.getElementById("gameCanvas").style.display = "block";
 
         document.getElementById("vice3dContainer").style.display = "none";
@@ -2037,6 +2061,9 @@ function closeGame() {
 
     document.getElementById("gameArea").style.display = "none";
 
+    const tacticalFrame = document.getElementById("tacticalStrikeFrame");
+    if (tacticalFrame) tacticalFrame.style.display = "none";
+    document.getElementById("gameInfo").style.display = "block";
     document.getElementById("gameCanvas").style.display = "block";
 
     document.getElementById("vice3dContainer").style.display = "none";
